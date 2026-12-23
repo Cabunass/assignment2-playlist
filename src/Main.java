@@ -10,7 +10,7 @@ public class Main {
 
         Song lights = new Song("City Lights", aru, 185);
         Song rain = new Song("Summer Rain", aru, 214); // the same artist object
-        Song azat = new Song("Azat", steppe, 242);
+        Song malik = new Song("Malik", steppe, 242);
         Song road = new Song("Long Road", steppe, 309);
         System.out.println("Same artist object: " + (lights.getArtist() == rain.getArtist()));
 
@@ -24,10 +24,10 @@ public class Main {
         Playlist morning = new Playlist("Morning", 5);
         morning.add(lights);
         morning.add(rain);
-        morning.add(azat);
+        morning.add(malik);
         Playlist trip = new Playlist("Road trip", 3);
         trip.add(road);
-        trip.add(azat); // shared song
+        trip.add(malik); // shared song
         System.out.println("Add the same song again: " + morning.add(lights));
 
         System.out.println("Like before any play: " + lights.like());
@@ -35,13 +35,13 @@ public class Main {
         morning.playAll();
         trip.playAll();
         lights.like();
-        azat.like();
-        azat.like();
+        malik.like();
+        malik.like();
         morning.printReport();
         System.out.println();
         trip.printReport();
-        System.out.println("Like rate of " + azat.getTitle() + ": "
-                + String.format("%.2f", azat.likeRate()));
+        System.out.println("Like rate of " + malik.getTitle() + ": "
+                + String.format("%.2f", malik.likeRate()));
 
         System.out.println("\n=== Shared song ===");
         System.out.println("Plays in Morning:   " + morning.get(2).getPlays());
