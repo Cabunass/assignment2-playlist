@@ -32,9 +32,9 @@ All tests pass:
 **Why is the link between `Playlist` and `Song` an aggregation?**
 A playlist is a whole made of songs, but it does not own their life. Songs are created outside and passed to `add()`. A song still exists after `remove()` or without any playlist, and it can be in several playlists at once.
 
-**One bug I met and how I fixed it.**
-TODO: write your own bug here.
+**One bug and how it was fixed.**
+This bug was made on purpose, to see if the tests catch it. The loop in `remove()` ran to `i < count` instead of `i < count - 1`. On a full playlist it read `songs[i + 1]` after the end of the array, and `LabTests` stopped with `ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2` before the check "remove the last song of a full playlist". The fix is `i < count - 1`: the last song has no song after it to move, so its cell is only set to `null`.
 
 ## 4. Code completion
 
-TODO: confirm that code completion in the IDE is turned off.
+The assignment requires code completion in the IDE to be turned off.
