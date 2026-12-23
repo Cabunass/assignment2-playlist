@@ -20,6 +20,8 @@ Output of `Main`:
 
 ![Main output](docs/screenshots/main.png)
 
+![Main output, continued](docs/screenshots/main2.png)
+
 All tests pass:
 
 ![LabTests output](docs/screenshots/tests.png)
