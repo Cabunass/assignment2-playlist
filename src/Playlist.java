@@ -1,6 +1,6 @@
 public class Playlist {
     private final String name;
-    private final Song[] songs; // cells 0..count-1 hold songs, the rest are null
+    private final Song[] songs;
     private int count;
 
     public Playlist(String name, int capacity) {
@@ -36,7 +36,7 @@ public class Playlist {
             return false;
         }
         for (int i = 0; i < count; i++) {
-            if (songs[i] == s) { // the same object, not just an equal title
+            if (songs[i] == s) {
                 return false;
             }
         }
@@ -95,14 +95,13 @@ public class Playlist {
         }
         Song best = songs[0];
         for (int i = 1; i < count; i++) {
-            if (songs[i].getPlays() > best.getPlays()) { // ">" keeps the first one on a tie
+            if (songs[i].getPlays() > best.getPlays()) {
                 best = songs[i];
             }
         }
         return best;
     }
 
-    // Returns a copy, so the caller cannot change the inner array.
     public Song[] getSongs() {
         Song[] copy = new Song[count];
         for (int i = 0; i < count; i++) {

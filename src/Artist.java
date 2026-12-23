@@ -1,7 +1,7 @@
 public class Artist {
     private final String name;
     private final String genre;
-    private final int debutYear; // 0 means "year unknown"
+    private final int debutYear;
 
     public Artist(String name, String genre, int debutYear) {
         if (name == null || name.isBlank()) {

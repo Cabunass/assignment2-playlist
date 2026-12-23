@@ -1,7 +1,7 @@
 public class Song {
     private final String title;
     private final Artist artist;
-    private final int seconds; // 0 means "length unknown"
+    private final int seconds;
     private int plays;
     private int likes;
 
@@ -52,7 +52,6 @@ public class Song {
         plays++;
     }
 
-    // At most one like per play.
     public boolean like() {
         if (likes == plays) {
             return false;
@@ -65,7 +64,7 @@ public class Song {
         if (plays == 0) {
             return 0.0;
         }
-        return (double) likes / plays; // the cast prevents integer division
+        return (double) likes / plays;
     }
 
     public String duration() {
